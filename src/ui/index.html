@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width">
+<title>DraftCrew</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button class="mark" id="home" title="Start a new job">DraftCrew</button>
+  <p id="status" role="status"></p>
+  <button class="quiet" id="tall" aria-pressed="false">Phone shape</button>
+  <button class="quiet" id="openSettings">Settings</button>
+</header>
+<div class="scallops" aria-hidden="true"></div>
+
+<main id="ask">
+  <form id="jobForm">
+    <label for="job">What should we make?</label>
+    <textarea id="job" rows="5" placeholder="Use these files and make a pitch deck with the problem, our growth, the team and what we want to raise."></textarea>
+    <div class="starts">
+      <button type="button" data-job="Make a report from all of these files. Cover sales, what customers think, our plans and the risks.">Report from files</button>
+      <button type="button" data-job="Use these files to make a pitch deck. It needs the problem, what we do, a growth chart, what customers say, the money we want to raise and the team.">Pitch deck</button>
+      <button type="button" data-job="Take the data from this Excel sheet and make an annual report for 2026. Show revenue, profit, growth, and results by branch and category.">Annual report</button>
+      <button type="button" data-job="Make an Excel workbook that sums up our 2026 sales by month, branch and category.">Excel summary</button>
+    </div>
+    <div class="go">
+      <button class="main" id="start">Plan it</button>
+      <button type="button" class="line" id="rehearse">Practice run, no AI</button>
+    </div>
+    <p id="askError" class="error" role="alert"></p>
+  </form>
+  <section id="folder" aria-label="Your files">
+    <div class="folderTop"><h2>Files to use</h2><button class="line" id="pick">Pick a folder</button></div>
+    <p id="folderName"></p>
+    <ul id="fileList"></ul>
+    <p class="small" id="folderNote"></p>
+  </section>
+</main>
+
+<main id="work" hidden>
+  <section id="crew" aria-label="The crew">
+    <div id="agents"></div>
+    <div id="wait" hidden></div>
+    <button class="line" id="stop">Stop</button>
+  </section>
+  <section id="stage" aria-label="The file being made">
+    <div id="planCard" hidden></div>
+    <div id="view" hidden>
+      <div id="viewTop"><h2 id="viewTitle"></h2><p id="traced"></p></div>
+      <div id="sheetTabs" hidden></div>
+      <div id="canvas"></div>
+      <div id="strip"></div>
+    </div>
+    <div id="result" hidden></div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <label for="provider">Which AI does the thinking?</label>
+    <select id="provider"></select>
+    <label for="model">Model</label>
+    <input id="model" list="models" spellcheck="false" autocomplete="off"><datalist id="models"></datalist>
+    <div id="baseRow"><label for="base">Address</label><input id="base" placeholder="https://.../v1" spellcheck="false"></div>
+    <label for="key">Your key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p class="small"><span id="keyState"></span> <button type="button" class="link" id="keyPage">Get a key</button></p>
+    <label class="tick" id="liveRow"><input type="checkbox" id="live"> <span>Open Excel, Word or PowerPoint and build the file there live <small id="officeState"></small></span></label>
+    <p id="setError" class="error" role="alert"></p>
+    <div class="go"><button type="button" class="main" id="saveSettings">Save</button><button class="line" value="cancel">Close</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

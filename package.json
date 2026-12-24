@@ -1,0 +1,34 @@
+{
+  "name": "draftcrew",
+  "productName": "DraftCrew",
+  "version": "0.1.0",
+  "description": "An AI crew that turns your files into real PowerPoint, Word and Excel files.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "samples": "node scripts/make-samples.js",
+    "package": "node scripts/package.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@resvg/resvg-wasm": "2.6.2",
+    "docx": "9.20.0",
+    "fflate": "0.8.4",
+    "pptxgenjs": "4.0.0",
+    "read-excel-file": "9.3.32",
+    "unpdf": "3.1.0",
+    "write-excel-file": "4.1.23"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@types/node": "26.6.12",
+    "electron": "45.8.2",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "image-size": "^2.0.3"
+  }
+}
